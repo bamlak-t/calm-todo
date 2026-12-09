@@ -1,0 +1,160 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * CalmTodo design system.
+ * The raw palette mirrors the original vanilla CSS variables; the shadcn semantic
+ * tokens (--background, --card, --primary, ...) are mapped onto it so the generated
+ * components pick up the same look.
+ */
+:root {
+  --bg-color: #f8f9fa;
+  --panel-bg: #ffffff;
+  --text-color: #111827;
+  --text-muted: #6b7280;
+  --border-color: #000000;
+
+  --accent-yellow: #fef08a;
+  --accent-blue: #bfdbfe;
+  --accent-green: #bbf7d0;
+  --accent-purple: #e9d5ff;
+  --accent-orange: #fed7aa;
+  --accent-rose: #fecdd3;
+  --accent-red: #ef4444;
+  --category-general: #e5e7eb;
+  --badge-text: #000000;
+
+  --background: var(--bg-color);
+  --foreground: var(--text-color);
+  --card: var(--panel-bg);
+  --card-foreground: var(--text-color);
+  --popover: var(--panel-bg);
+  --popover-foreground: var(--text-color);
+  --primary: var(--text-color);
+  --primary-foreground: var(--panel-bg);
+  --secondary: var(--bg-color);
+  --secondary-foreground: var(--text-color);
+  --muted: var(--bg-color);
+  --muted-foreground: var(--text-muted);
+  --accent: var(--bg-color);
+  --accent-foreground: var(--text-color);
+  --destructive: var(--accent-red);
+  --border: var(--border-color);
+  --input: var(--border-color);
+  --ring: var(--text-color);
+  --radius: 14px;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --bg-color: #121214;
+  --panel-bg: #1e1e24;
+  --text-color: #f3f4f6;
+  --text-muted: #9ca3af;
+  --border-color: #4b5563;
+
+  --accent-yellow: #854d0e;
+  --accent-blue: #1e3a8a;
+  --accent-green: #14532d;
+  --accent-purple: #581c87;
+  --accent-orange: #7c2d12;
+  --accent-rose: #881337;
+  --accent-red: #f87171;
+  --category-general: #374151;
+  --badge-text: #f3f4f6;
+
+  --primary-foreground: var(--bg-color);
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', monospace;
+  --font-heading: var(--font-mono);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-accent-yellow: var(--accent-yellow);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-green: var(--accent-green);
+  --color-accent-purple: var(--accent-purple);
+  --color-accent-orange: var(--accent-orange);
+  --color-accent-rose: var(--accent-rose);
+  --color-category-general: var(--category-general);
+  --color-badge: var(--badge-text);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* Hard offset shadows stay pure black in both themes, as in the original. */
+  --shadow-hard-sm: 2px 2px 0 0 #000;
+  --shadow-hard-md: 3px 3px 0 0 #000;
+  --shadow-hard-lg: 5px 5px 0 0 #000;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply min-h-screen overflow-x-hidden bg-background pb-[90px] font-sans leading-normal text-foreground;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-mono font-bold;
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility scrollbar-slim {
+  &::-webkit-scrollbar {
+    width: 3px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
